@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="app">
+  <h2>Определение знаков чисел</h2>
+  
+  <label>Число A: </label>
+  <input type="number" v-model.number="a">
+  <br><br>
+  
+  <label>Число B: </label>
+  <input type="number" v-model.number="b">
+  <br><br>
+
+  <button @click="checkSigns">Проверить знаки</button>
+
+  <p v-if="result">Результат: {{ result }}</p>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+  const { createApp } = Vue
+
+  createApp({
+    data() {
+      return {
+        // Объявление переменных в разделе data
+        a: 0,
+        b: 0,
+        result: ""
+      }
+    },
+    methods: {
+      // Метод для обработки логики (Ветвление)
+      checkSigns() {
+        // Обработка случая, если одно из чисел — ноль
+        if (this.a === 0 || this.b === 0) {
+          this.result = "Одно из чисел равно нулю (нейтральный знак)";
+          return;
+        }
+
+        // Логика проверки знаков через указатель this
+        if ((this.a > 0 && this.b > 0) || (this.a < 0 && this.b < 0)) {
+          this.result = "Числа одного знака";
+        } else {
+          this.result = "Числа разных знаков";
+        }
+      }
+    }
+  }).mount('#app')
+</script>
+
+</body>
+</html>
